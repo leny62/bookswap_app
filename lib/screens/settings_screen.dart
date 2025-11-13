@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/auth_provider.dart';
+import '../providers/swap_provider.dart';
 import '../utils/theme.dart';
 import 'sign_in_screen.dart';
+import 'swap_offers_screen.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -86,6 +88,61 @@ class SettingsScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 8),
+              // Swap Offers section
+              Padding(
+                padding: const EdgeInsets.all(16),
+                child: Text(
+                  'Swaps',
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                        color: AppTheme.textGray,
+                      ),
+                ),
+              ),
+              Consumer<SwapProvider>(
+                builder: (context, swapProvider, _) {
+                  final pendingCount = swapProvider.getPendingOffersCount();
+                  return _SettingsTile(
+                    title: 'Swap Offers',
+                    subtitle: pendingCount > 0
+                        ? '$pendingCount pending offer${pendingCount > 1 ? 's' : ''}'
+                        : 'View sent and received swap offers',
+                    trailing: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        if (pendingCount > 0)
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 4,
+                            ),
+                            decoration: BoxDecoration(
+                              color: AppTheme.accentYellow,
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            child: Text(
+                              '$pendingCount',
+                              style: const TextStyle(
+                                color: AppTheme.primaryDark,
+                                fontSize: 12,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ),
+                        const SizedBox(width: 8),
+                        const Icon(Icons.arrow_forward_ios, size: 16),
+                      ],
+                    ),
+                    onTap: () {
+                      Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) => const SwapOffersScreen(),
+                        ),
+                      );
+                    },
+                  );
+                },
+              ),
+              const Divider(),
               // Notification settings
               Padding(
                 padding: const EdgeInsets.all(16),

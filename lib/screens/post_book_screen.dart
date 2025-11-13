@@ -163,7 +163,7 @@ class _PostBookScreenState extends State<PostBookScreen> {
                       color: AppTheme.secondaryDark,
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(
-                        color: AppTheme.textGray.withOpacity(0.3),
+                        color: AppTheme.textGray.withValues(alpha: 0.3),
                         width: 2,
                         style: BorderStyle.solid,
                       ),

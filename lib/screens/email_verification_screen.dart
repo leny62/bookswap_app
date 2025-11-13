@@ -91,7 +91,7 @@ class _EmailVerificationScreenState extends State<EmailVerificationScreen> {
                 height: 120,
                 width: 120,
                 decoration: BoxDecoration(
-                  color: AppTheme.accentYellow.withOpacity(0.2),
+                  color: AppTheme.accentYellow.withValues(alpha: 0.2),
                   shape: BoxShape.circle,
                 ),
                 child: const Icon(

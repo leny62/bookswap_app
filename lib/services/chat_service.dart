@@ -1,10 +1,10 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flutter/foundation.dart';
 import '../models/chat_message_model.dart';
 
 class ChatService {
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
 
-  // Create or get existing chat between two users
   Future<String> createOrGetChat({
     required String currentUserId,
     required String currentUserName,
@@ -13,14 +13,12 @@ class ChatService {
     String? swapOfferId,
   }) async {
     try {
-      // Create a consistent chat ID based on user IDs
       final List<String> userIds = [currentUserId, otherUserId]..sort();
       final String chatId = userIds.join('_');
 
       final chatDoc = await _firestore.collection('chats').doc(chatId).get();
 
       if (!chatDoc.exists) {
-        // Create new chat
         final chat = ChatModel(
           id: chatId,
           participantIds: [currentUserId, otherUserId],
@@ -40,7 +38,6 @@ class ChatService {
     }
   }
 
-  // Send a message
   Future<void> sendMessage({
     required String chatId,
     required String senderId,
@@ -58,14 +55,12 @@ class ChatService {
         isRead: false,
       );
 
-      // Add message to messages subcollection
       await _firestore
           .collection('chats')
           .doc(chatId)
           .collection('messages')
           .add(chatMessage.toMap());
 
-      // Update chat's last message
       await _firestore.collection('chats').doc(chatId).update({
         'lastMessage': message,
         'lastMessageTime': DateTime.now().toIso8601String(),
@@ -90,7 +85,6 @@ class ChatService {
     });
   }
 
-  // Stream user's chats
   Stream<List<ChatModel>> streamUserChats(String userId) {
     return _firestore
         .collection('chats')
@@ -104,7 +98,6 @@ class ChatService {
     });
   }
 
-  // Get a single chat
   Future<ChatModel?> getChat(String chatId) async {
     try {
       final doc = await _firestore.collection('chats').doc(chatId).get();
@@ -117,7 +110,6 @@ class ChatService {
     }
   }
 
-  // Mark messages as read
   Future<void> markMessagesAsRead(String chatId, String userId) async {
     try {
       final messagesSnapshot = await _firestore
@@ -132,7 +124,7 @@ class ChatService {
         await doc.reference.update({'isRead': true});
       }
     } catch (e) {
-      print('Error marking messages as read: $e');
+      debugPrint('Error marking messages as read: $e');
     }
   }
 }

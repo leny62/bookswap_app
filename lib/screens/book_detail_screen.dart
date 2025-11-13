@@ -153,7 +153,7 @@ class BookDetailScreen extends StatelessWidget {
                         decoration: BoxDecoration(
                           color: AppTheme.getStatusColor(
                             book.status.displayName,
-                          ).withOpacity(0.2),
+                          ).withValues(alpha: 0.2),
                           border: Border.all(
                             color: AppTheme.getStatusColor(
                               book.status.displayName,

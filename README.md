@@ -386,10 +386,3 @@ This is an educational project. Feel free to:
 
 This project is created for educational purposes.
 
-## Contact 📧
-
-For questions or support, please reach out to your instructor.
-
----
-
-**Happy Coding! 🚀**

@@ -73,7 +73,7 @@ class _BookPlaceholderPainter extends CustomPainter {
     canvas.drawRect(rect, paint);
 
     final stripePaint = Paint()
-      ..color = AppTheme.primaryDark.withOpacity(0.35)
+      ..color = AppTheme.primaryDark.withValues(alpha: 0.35)
       ..style = PaintingStyle.fill;
 
     final stripeWidth = size.width * 0.18;

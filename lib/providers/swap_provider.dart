@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 import '../models/swap_offer_model.dart';
 import '../models/book_model.dart';
 import '../services/database_service.dart';
+import '../services/chat_service.dart';
 
 class SwapProvider extends ChangeNotifier {
   final DatabaseService _databaseService = DatabaseService();
+  final ChatService _chatService = ChatService();
 
   List<SwapOfferModel> _sentOffers = [];
   List<SwapOfferModel> _receivedOffers = [];
@@ -73,7 +75,16 @@ class SwapProvider extends ChangeNotifier {
         updatedAt: DateTime.now(),
       );
 
-      await _databaseService.createSwapOffer(offer);
+      final offerId = await _databaseService.createSwapOffer(offer);
+
+      // Ensure a chat thread exists so both users can coordinate immediately.
+      await _chatService.createOrGetChat(
+        currentUserId: requesterId,
+        currentUserName: requesterName,
+        otherUserId: requestedBook.ownerId,
+        otherUserName: requestedBook.ownerName,
+        swapOfferId: offerId,
+      );
 
       _isLoading = false;
       notifyListeners();

@@ -35,7 +35,7 @@ class AuthProvider extends ChangeNotifier {
       _userModel = await _authService.getUserData(uid);
       notifyListeners();
     } catch (e) {
-      print('Error loading user data: $e');
+      debugPrint('Error loading user data: $e');
     }
   }
 

@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'package:firebase_storage/firebase_storage.dart';
+import 'package:flutter/foundation.dart';
 
 class StorageService {
   final FirebaseStorage _storage = FirebaseStorage.instance;
@@ -40,7 +41,7 @@ class StorageService {
       await ref.delete();
     } catch (e) {
       // Image might not exist, we can ignore this error
-      print('Error deleting image: $e');
+      debugPrint('Error deleting image: $e');
     }
   }
 

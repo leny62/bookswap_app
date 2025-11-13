@@ -101,7 +101,7 @@ class ChatProvider extends ChangeNotifier {
     try {
       await _chatService.markMessagesAsRead(chatId, userId);
     } catch (e) {
-      print('Error marking messages as read: $e');
+      debugPrint('Error marking messages as read: $e');
     }
   }
 

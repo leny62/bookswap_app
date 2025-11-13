@@ -35,7 +35,6 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
   void dispose() {
     _messageController.dispose();
     _scrollController.dispose();
-    context.read<ChatProvider>().clearCurrentChat();
     super.dispose();
   }
 
@@ -247,7 +246,7 @@ class _MessageBubble extends StatelessWidget {
               DateTimeHelper.formatTime(timestamp),
               style: TextStyle(
                 color: isMe
-                    ? AppTheme.primaryDark.withOpacity(0.7)
+                    ? AppTheme.primaryDark.withValues(alpha: 0.7)
                     : AppTheme.textGray,
                 fontSize: 10,
               ),

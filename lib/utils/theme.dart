@@ -1,23 +1,20 @@
 import 'package:flutter/material.dart';
 
 class AppTheme {
-  // Colors based on the UI design
-  static const Color primaryDark = Color(0xFF1E1E2E); // Dark navy background
-  static const Color secondaryDark = Color(0xFF2D2D44); // Slightly lighter navy
-  static const Color accentYellow = Color(0xFFF5C948); // Yellow accent
-  static const Color accentYellowDark = Color(0xFFE5B838); // Darker yellow for pressed state
+  static const Color primaryDark = Color(0xFF1E1E2E);
+  static const Color secondaryDark = Color(0xFF2D2D44);
+  static const Color accentYellow = Color(0xFFF5C948);
+  static const Color accentYellowDark = Color(0xFFE5B838);
   static const Color textWhite = Colors.white;
   static const Color textGray = Color(0xFFB0B0B0);
   static const Color cardDark = Color(0xFF2A2A3E);
   static const Color dividerColor = Color(0xFF3D3D5C);
 
-  // Condition badge colors
   static const Color conditionNew = Color(0xFF4CAF50);
   static const Color conditionLikeNew = Color(0xFF8BC34A);
   static const Color conditionGood = Color(0xFFFFC107);
   static const Color conditionUsed = Color(0xFFFF9800);
 
-  // Status colors
   static const Color statusAvailable = Color(0xFF4CAF50);
   static const Color statusPending = Color(0xFFFFC107);
   static const Color statusSwapped = Color(0xFF9E9E9E);
@@ -32,12 +29,10 @@ class AppTheme {
         primary: accentYellow,
         secondary: accentYellow,
         surface: cardDark,
-        background: primaryDark,
         error: Colors.red,
         onPrimary: primaryDark,
         onSecondary: primaryDark,
         onSurface: textWhite,
-        onBackground: textWhite,
       ),
 
       appBarTheme: const AppBarTheme(
